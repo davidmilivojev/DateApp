@@ -1,0 +1,146 @@
+/* Reset osnovnih stilova */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+  overflow: hidden; /* Sprečava pojavu scrollbara kada dugme beži */
+}
+
+/* Kartica sa pitanjem */
+.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  z-index: 1;
+}
+
+.heart-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  animation: heartbeat 1.2s infinite;
+}
+
+h1 {
+  font-size: 24px;
+  color: #2b2d42;
+  margin-bottom: 30px;
+}
+
+/* Dugmići */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  height: 50px;
+  position: relative;
+}
+
+.btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  outline: none;
+}
+
+.btn-yes {
+  background-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+.btn-yes:hover {
+  background-color: #ff758f;
+  transform: scale(1.05);
+}
+
+.btn-no {
+  background-color: #6c757d;
+  color: white;
+  position: relative; /* Menjaće se u absolute dinamički preko JS-a */
+  z-index: 999;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1);
+}
+
+.modal h2 {
+  color: #ff4d6d;
+  margin-bottom: 15px;
+}
+
+.modal p {
+  font-size: 18px;
+  color: #4a4e69;
+  margin-bottom: 25px;
+}
+
+.btn-close {
+  background-color: #2b2d42;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Animacija kucanja srca */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.15); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.15); }
+  80% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
